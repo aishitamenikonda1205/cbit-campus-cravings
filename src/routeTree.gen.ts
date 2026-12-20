@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CirclesRouteImport } from './routes/circles'
+import { Route as MatchingRouteImport } from './routes/matching'
+import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PreferencesRouteImport } from './routes/preferences'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RestaurantsRestaurantIdRouteImport } from './routes/restaurants.$restaurantId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +27,24 @@ const CirclesRoute = CirclesRouteImport.update({
   path: '/circles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MatchingRoute = MatchingRouteImport.update({
+  id: '/matching',
+  path: '/matching',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreferencesRoute = PreferencesRouteImport.update({
   id: '/preferences',
   path: '/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestaurantsRestaurantIdRoute = RestaurantsRestaurantIdRouteImport.update({
@@ -38,39 +56,68 @@ const RestaurantsRestaurantIdRoute = RestaurantsRestaurantIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/circles': typeof CirclesRoute
+  '/matching': typeof MatchingRoute
+  '/orders': typeof OrdersRoute
   '/preferences': typeof PreferencesRoute
+  '/profile': typeof ProfileRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/circles': typeof CirclesRoute
+  '/matching': typeof MatchingRoute
+  '/orders': typeof OrdersRoute
   '/preferences': typeof PreferencesRoute
+  '/profile': typeof ProfileRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/circles': typeof CirclesRoute
+  '/matching': typeof MatchingRoute
+  '/orders': typeof OrdersRoute
   '/preferences': typeof PreferencesRoute
+  '/profile': typeof ProfileRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/circles' | '/preferences' | '/restaurants/$restaurantId'
+  fullPaths:
+    | '/'
+    | '/circles'
+    | '/matching'
+    | '/orders'
+    | '/preferences'
+    | '/profile'
+    | '/restaurants/$restaurantId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/circles' | '/preferences' | '/restaurants/$restaurantId'
+  to:
+    | '/'
+    | '/circles'
+    | '/matching'
+    | '/orders'
+    | '/preferences'
+    | '/profile'
+    | '/restaurants/$restaurantId'
   id:
     | '__root__'
     | '/'
     | '/circles'
+    | '/matching'
+    | '/orders'
     | '/preferences'
+    | '/profile'
     | '/restaurants/$restaurantId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CirclesRoute: typeof CirclesRoute
+  MatchingRoute: typeof MatchingRoute
+  OrdersRoute: typeof OrdersRoute
   PreferencesRoute: typeof PreferencesRoute
+  ProfileRoute: typeof ProfileRoute
   RestaurantsRestaurantIdRoute: typeof RestaurantsRestaurantIdRoute
 }
 
@@ -90,11 +137,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CirclesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/matching': {
+      id: '/matching'
+      path: '/matching'
+      fullPath: '/matching'
+      preLoaderRoute: typeof MatchingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preferences': {
       id: '/preferences'
       path: '/preferences'
       fullPath: '/preferences'
       preLoaderRoute: typeof PreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/restaurants/$restaurantId': {
@@ -110,7 +178,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CirclesRoute: CirclesRoute,
+  MatchingRoute: MatchingRoute,
+  OrdersRoute: OrdersRoute,
   PreferencesRoute: PreferencesRoute,
+  ProfileRoute: ProfileRoute,
   RestaurantsRestaurantIdRoute: RestaurantsRestaurantIdRoute,
 }
 export const routeTree = rootRouteImport
